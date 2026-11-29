@@ -1,0 +1,13 @@
+{{- range .Values.crontabs }}
+apiVersion: labsonline.ca/v1alpha1
+kind: CronTab
+metadata:
+  name: {{ .name }}
+  namespace: {{ $.Release.Namespace }}
+  labels:
+    {{- include "chart.labels" $ | nindent 4 }}
+spec:
+  cronSpec: {{ .cron | quote }}
+  image: {{ .image }}
+  replicas: {{ .replicas }}
+{{- end }}

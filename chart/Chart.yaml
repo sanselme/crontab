@@ -1,0 +1,6 @@
+apiVersion: v2
+name: crontab
+description: Kubernetes controller that reconciles CronTab resources into CronJobs
+type: application
+version: 0.1.0
+appVersion: v0.1.0
