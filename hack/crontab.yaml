@@ -1,0 +1,10 @@
+---
+apiVersion: labsonline.ca/v1alpha1
+kind: CronTab
+metadata:
+  name: new-cron
+  namespace: default
+spec:
+  cronSpec: "*/5 * * * *"
+  image: rancher/kubectl:v1.35.6-arm64
+  replicas: 2
