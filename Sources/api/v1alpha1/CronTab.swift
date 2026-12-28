@@ -5,14 +5,14 @@ import SwiftkubeModel
 
 typealias GVK = GroupVersionKind
 
-/// A `labsonline.ca/v1alpha1` CronTab: a schedule, a container image, and how many pods to
+/// A `anselm.es/v1alpha1` CronTab: a schedule, a container image, and how many pods to
 /// run each time it fires.
 ///
 /// The controller turns every CronTab into one owned `batch/v1` CronJob (see
 /// ``CronTab/ownedCronJob()``) and reports what that CronJob is doing in ``status``.
 ///
 /// ```yaml
-/// apiVersion: labsonline.ca/v1alpha1
+/// apiVersion: anselm.es/v1alpha1
 /// kind: CronTab
 /// metadata:
 ///   name: new-cron

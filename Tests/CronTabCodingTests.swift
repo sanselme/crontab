@@ -25,7 +25,7 @@ struct CronTabCodingTests {
   func decodesWithStatus() throws {
     let json = """
       {
-        "apiVersion": "labsonline.ca/v1alpha1",
+        "apiVersion": "anselm.es/v1alpha1",
         "kind": "CronTab",
         "metadata": {"name": "new-cron", "namespace": "default", "generation": 3},
         "spec": {"cronSpec": "*/5 * * * *", "image": "busybox", "replicas": 2},
@@ -46,7 +46,7 @@ struct CronTabCodingTests {
   func decodesWithoutStatus() throws {
     let json = """
       {
-        "apiVersion": "labsonline.ca/v1alpha1",
+        "apiVersion": "anselm.es/v1alpha1",
         "kind": "CronTab",
         "metadata": {"name": "new-cron"},
         "spec": {"cronSpec": "* * * * *", "image": "busybox", "replicas": 1}

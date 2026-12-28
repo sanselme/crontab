@@ -11,19 +11,19 @@ rules:
   # Startup check that the CRD is installed (it is shipped in the chart's crds/ directory).
   - apiGroups: [apiextensions.k8s.io]
     resources: [customresourcedefinitions]
-    resourceNames: [crontabs.labsonline.ca]
+    resourceNames: [crontabs.anselm.es]
     verbs: [get]
   # Watch and list CronTabs; `get` resolves the owner of a CronJob event.
-  - apiGroups: [labsonline.ca]
+  - apiGroups: [anselm.es]
     resources: [crontabs]
     verbs: [get, list, watch]
   # Mirror the CronJob's state into the CronTab's status subresource.
-  - apiGroups: [labsonline.ca]
+  - apiGroups: [anselm.es]
     resources: [crontabs/status]
     verbs: [update]
   # Required to set `blockOwnerDeletion` on an ownerReference when the
   # OwnerReferencesPermissionEnforcement admission plugin is enabled.
-  - apiGroups: [labsonline.ca]
+  - apiGroups: [anselm.es]
     resources: [crontabs/finalizers]
     verbs: [update]
   # One CronJob per CronTab: created, kept in sync, and watched for drift. Deletion is left

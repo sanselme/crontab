@@ -2,10 +2,7 @@
 // Copyright (c) 2026 Schubert Anselme <schubert@anselm.es>
 
 import ArgumentParser
-import Configuration
-import Foundation
 import Logging
-import ServiceKitConfiguration
 import ServiceLifecycle
 import SwiftkubeClient
 import UnixSignals
@@ -16,27 +13,15 @@ import UnixSignals
 /// the pod's service account; outside a cluster it uses the current kubeconfig context.
 @main
 struct EntryPoint: AsyncParsableCommand {
-  static let configuration = CommandConfiguration(
-    commandName: VersionInfo.name,
-    version: VersionInfo.version,
-  )
+  static let configuration = CommandConfiguration(commandName: "crontab", version: "dev")
 
-  /// Optional path to a configuration file, layered under flags and environment variables.
-  // @OptionGroup var configFile: ConfigFileOptions
-
-  /// Log level and format.
+  /// Log level.
   @OptionGroup var logging: LoggingOptions
 
   func run() async throws {
-    let config = try await ConfigReader.service(
-      named: VersionInfo.name,
-      options: [logging],
-      // configFile: configFile.filePath,
-    )
-
-    LoggingSystem.bootstrap(try .init(config: config.scoped(to: "log")))
-    let logger = Logger(label: VersionInfo.name)
-    logger.logStartup(name: VersionInfo.name, version: VersionInfo.version)
+    var logger = Logger(label: "crontab")
+    logger.logLevel = logging.level
+    logger.info("Starting", metadata: ["version": "\(Self.configuration.version)"])
 
     let client = KubernetesClient()
 

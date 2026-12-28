@@ -6,7 +6,7 @@ import SwiftkubeModel
 /// The identity of the CronTab custom resource. These values must match `config/crd.yaml`.
 package extension GroupVersionKind {
   /// The API group the CRD is registered under.
-  static let group = "labsonline.ca"
+  static let group = "anselm.es"
 
   /// The only served version of the API.
   static let version = "v1alpha1"
@@ -14,11 +14,9 @@ package extension GroupVersionKind {
   /// The resource's kind, as written in a manifest.
   static let kind = "CronTab"
 
-  /// The plural resource name used in API paths (`/apis/labsonline.ca/v1alpha1/crontabs`).
+  /// The plural resource name used in API paths (`/apis/anselm.es/v1alpha1/crontabs`).
   static let resource = "crontabs"
 
   /// `group/version`, the value of a manifest's `apiVersion`.
-  static var apiVersion: String {
-    "\(group)/\(version)"
-  }
+  static var apiVersion: String { "\(group)/\(version)" }
 }

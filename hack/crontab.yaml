@@ -1,5 +1,5 @@
 ---
-apiVersion: labsonline.ca/v1alpha1
+apiVersion: anselm.es/v1alpha1
 kind: CronTab
 metadata:
   name: new-cron

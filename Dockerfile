@@ -1,10 +1,10 @@
 # syntax=docker/dockerfile:1
 
-# swift-service-kit is a private repository, so forward your SSH agent when building:
+# Build with:
 #
-#   docker buildx build --ssh default --platform linux/arm64 \
+#   docker buildx build --platform linux/arm64 \
 #     --build-arg VERSION=v0.1.0 --build-arg REVISION="$(git rev-parse HEAD)" \
-#     -t ghcr.io/labsonline/crontab:v0.1.0 .
+#     -t ghcr.io/sanselme/crontab:v0.1.0 .
 #
 # Pass several platforms (e.g. linux/amd64,linux/arm64) with --push for a multi-arch image.
 # Each platform is built natively for that platform (under emulation if it is not the host's).
@@ -17,24 +17,12 @@
 # statically on glibc avoids the problem. Revisit when the client allows Yams 6.
 FROM swift:6.4.3@sha256:e0f67c4120502628d4ced5058df25d334332e21501ae1a0797fd0c0a96486e79 AS builder
 
-ARG VERSION=dev
-
-# Read by the VersionGenerator plugin. There is no git history in the build context, so
-# without this the binary would report `dev`.
-ENV VERSION=${VERSION}
-
 WORKDIR /src
 
 # Resolve dependencies before copying sources so this layer is reused until the manifest
-# or lockfile changes. The SSH mount is only present for this step.
+# or lockfile changes.
 COPY Package.swift Package.resolved ./
-RUN --mount=type=ssh <<EOF
-set -eu
-mkdir -p ~/.ssh
-ssh-keyscan -t rsa,ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
-git config --global url."ssh://git@github.com/".insteadOf "https://github.com/"
-swift package resolve
-EOF
+RUN swift package resolve
 
 COPY Sources/ ./Sources/
 COPY Tests/ ./Tests/
@@ -59,7 +47,7 @@ ARG REVISION=unknown
 LABEL org.opencontainers.image.title="crontab" \
       org.opencontainers.image.description="Kubernetes controller that reconciles CronTab resources into CronJobs" \
       org.opencontainers.image.licenses="GPL-3.0" \
-      org.opencontainers.image.source="https://github.com/labsonline/crontab" \
+      org.opencontainers.image.source="https://github.com/sanselme/crontab" \
       org.opencontainers.image.revision="${REVISION}" \
       org.opencontainers.image.version="${VERSION}"
 
