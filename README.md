@@ -1,4 +1,4 @@
-# crontab
+# skc
 
 A Kubernetes controller, written in Swift, that turns `CronTab` custom resources into
 `batch/v1` CronJobs and reports their state back.
@@ -7,7 +7,7 @@ A `CronTab` is a schedule, an image and a replica count. For each one the contro
 single owned CronJob in step with it.
 
 ```yaml
-apiVersion: labsonline.ca/v1alpha1
+apiVersion: anselm.es/v1alpha1
 kind: CronTab
 metadata:
   name: new-cron
@@ -33,8 +33,7 @@ spec:
 
 - Kubernetes 1.32 or later, and `kubectl` configured for the cluster.
 - For development: Swift 6.4 and Xcode.
-- For the image: Docker with BuildKit, and an SSH agent with access to the private
-  `swift-service-kit` repository.
+- For the image: Docker with BuildKit.
 - For the chart: Helm 3 or later.
 
 ## Installation
@@ -98,6 +97,10 @@ kubectl apply -f config/crd.yaml
 
 Then run the `CronTab` scheme from Xcode. Press Ctrl-C to stop it.
 
+### Logging
+
+Pass `--log-level` to change the level from the default, `info`.
+
 ### Tests
 
 The tests cover the pure logic (the CronTab to CronJob mapping, drift detection, status and
@@ -114,11 +117,9 @@ The DocC catalog lives in `Sources/Documentation.docc`. Build it from Xcode with
 
 ### Container image
 
-`swift-service-kit` is private, so forward your SSH agent:
-
 ```shell
-docker buildx build --ssh default --platform linux/arm64 --build-arg VERSION=v0.1.0 \
-  -t ghcr.io/labsonline/crontab:v0.1.0 .
+docker buildx build --platform linux/arm64 --build-arg VERSION=v0.1.0 \
+  -t ghcr.io/sanselme/crontab:v0.1.0 .
 ```
 
 The build runs the tests, then builds a release binary with the Swift runtime linked in and
